@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 427 &middot; Week 6 &mdash; Yahya Efe Kuruçay</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="CSE 427 Week 6 lab on 6LoWPAN, IPv6 forwarding and CoAP in a six-node Cooja simulation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSE 427 &middot; Week 6">
+<meta property="og:description" content="A four-hop CoAP request, IPv6 header compression, fragmentation and Block2 in Cooja.">
+<meta property="og:url" content="https://efekurucay.com/cse427/week-6-r7m4q2/">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Yahya Efe Kuruçay">
+<meta property="og:image" content="https://efekurucay.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@efekurucay24">
+<meta name="twitter:creator" content="@efekurucay24">
+<link rel="canonical" href="https://efekurucay.com/cse427/week-6-r7m4q2/">
+<link rel="stylesheet" href="/stil.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<p class="etiket">CSE 427 &middot; Wireless Sensor Networks</p>
+<h1>Week 6 &mdash; 6LoWPAN and CoAP</h1>
+<p>Yahya Efe Kuruçay &middot; Akdeniz University, Computer Engineering &middot; 1 December 2026</p>
+
+<h2>Lab recording</h2>
+<p>The recording will be added to this page.</p>
+
+<h2>Setup</h2>
+<p>Contiki 3.0 runs six Sky motes in Cooja. Node 6 requests <code>/sensors/kurucay</code> from node 2 along the path 6 &rarr; 5 &rarr; 4 &rarr; 3 &rarr; 2. Node 1 is the RPL border router. Both configurations return the same 105 bytes.</p>
+
+<h2>Results</h2>
+<table>
+<thead><tr><th>Experiment</th><th>Observation</th></tr></thead>
+<tbody>
+<tr><td>E1 &middot; Forwarding</td><td>Config B frames 28&ndash;31 show one GET on four links. Radio addresses change and Hop Limit falls from 64 to 61. The IPv6 endpoints and CoAP Token stay the same.</td></tr>
+<tr><td>E2 &middot; IPHC</td><td>The IPHC header is 12 bytes on the first hop and 21 bytes on a middle hop.</td></tr>
+<tr><td>E3 &middot; Fragmentation</td><td>Config B frames 38&ndash;39 show two fragments on the client link. The second starts at offset 15 in eight-byte units.</td></tr>
+<tr><td>E4 &middot; Separate response</td><td>The empty ACK carries the request’s Message ID. The later response retains the original Token and carries a new Message ID.</td></tr>
+<tr><td>E5 &middot; Block2</td><td>On the client link, Config A returns 64 and 41 bytes in two CoAP blocks. Config B returns one CoAP response across two 6LoWPAN fragments.</td></tr>
+</tbody>
+</table>
+
+<p><a href="https://manolya.github.io/wsnipv6assignment/">Week 6 assignment instructions</a></p>
+</body>
+</html>
