@@ -46,10 +46,25 @@
 <tr><td>E1 &middot; Forwarding</td><td>Config B frames 28&ndash;31 show one GET on four links. Radio addresses change and Hop Limit falls from 64 to 61. The IPv6 endpoints and CoAP Token stay the same.</td></tr>
 <tr><td>E2 &middot; IPHC</td><td>The IPHC header is 12 bytes on the first hop and 21 bytes on a middle hop.</td></tr>
 <tr><td>E3 &middot; Fragmentation</td><td>Config B frames 38&ndash;39 show two fragments on the client link. The second starts at offset 15 in eight-byte units.</td></tr>
-<tr><td>E4 &middot; Separate response</td><td>The empty ACK carries the request’s Message ID. The later response retains the original Token and carries a new Message ID.</td></tr>
+<tr><td>E4 &middot; Separate response</td><td>The empty ACK carries the request’s Message ID. The later response retains the original Token and carries a new Message ID. <a href="#wireshark">See the Wireshark screenshots</a>.</td></tr>
 <tr><td>E5 &middot; Block2</td><td>On the client link, Config A returns 64 and 41 bytes in two CoAP blocks. Config B returns one CoAP response across two 6LoWPAN fragments.</td></tr>
 </tbody>
 </table>
+
+<h2 id="wireshark">E4 &mdash; Separate response in Wireshark</h2>
+<p>Config B, client link. Select any screenshot to see it at full size.</p>
+<figure>
+<a href="wireshark-106.webp"><img src="wireshark-106.webp" width="1600" height="880" alt="Wireshark with frame 106 selected, showing the Confirmable CoAP GET"></a>
+<figcaption>Frame 106 &middot; CON GET <code>/test/separate</code> &middot; Message ID <code>0x1696</code> (5782) &middot; Token <code>0604</code></figcaption>
+</figure>
+<figure>
+<a href="wireshark-113.webp"><img src="wireshark-113.webp" width="1600" height="880" loading="lazy" alt="Wireshark with frame 113 selected, showing the empty CoAP ACK"></a>
+<figcaption>Frame 113 &middot; Empty ACK &middot; Message ID <code>0x1696</code> (5782) &middot; No Token</figcaption>
+</figure>
+<figure>
+<a href="wireshark-121.webp"><img src="wireshark-121.webp" width="1600" height="880" loading="lazy" alt="Wireshark with frame 121 selected, showing the separate Confirmable CoAP response"></a>
+<figcaption>Frame 121 &middot; CON 2.05 Content &middot; Message ID <code>0x1a4f</code> (6735) &middot; Token <code>0604</code></figcaption>
+</figure>
 
 <p><a href="https://manolya.github.io/wsnipv6assignment/">Week 6 assignment instructions</a></p>
 </body>
