@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huawei P30 Pro odaklanmıyorsa arıza nerede? &mdash; Yahya Efe Kuruçay</title>
+<meta name="tur" content="yazı">
+<meta name="ozet" content="Huawei P30 Pro’nun ana kamerasındaki kesintili odak sorununu ADB telemetrisi, iki manuel odak testi ve Laplacian varyansıyla inceledim.">
+<meta name="etiket" content="android, camera2, adb, huawei-p30-pro, autofocus">
+<meta name="description" content="Huawei P30 Pro’nun ana kamerasındaki kesintili odak sorununu ADB telemetrisi, iki manuel odak testi ve Laplacian varyansıyla inceledim.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Huawei P30 Pro odaklanmıyorsa arıza nerede?">
+<meta property="og:description" content="Huawei P30 Pro’nun ana kamerasındaki kesintili odak sorununu ADB telemetrisi, iki manuel odak testi ve Laplacian varyansıyla inceledim.">
+<meta property="og:url" content="https://efekurucay.com/tr/2026/12/huawei-p30-pro-kamera-odak-arizasi/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Yahya Efe Kuruçay">
+<meta property="og:image" content="https://efekurucay.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Yahya Efe Kuruçay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@efekurucay24">
+<meta name="twitter:creator" content="@efekurucay24">
+<link rel="canonical" href="https://efekurucay.com/tr/2026/12/huawei-p30-pro-kamera-odak-arizasi/">
+<link rel="stylesheet" href="/stil.css">
+<script src="/tema.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/en/2026/12/huawei-p30-pro-camera-focus-failure/">
+</head>
+<body>
+
+<nav>
+<a href="/tr/" class="logo" aria-label="Ana sayfa"><img src="/logo.svg" alt="" width="22" height="22"></a>
+<a href="/tr/ventures/">ventures</a>
+<a href="/tr/arsiv/">log</a>
+<a href="/tr/hakkinda/">about</a>
+<a href="/tr/contact/">contact</a>
+<span class="dil"><a href="/tr/2026/12/huawei-p30-pro-kamera-odak-arizasi/" data-dil="tr">TR</a> · <a href="/en/2026/12/huawei-p30-pro-camera-focus-failure/" data-dil="en">EN</a></span>
+</nav>
+
+<h1>Huawei P30 Pro odaklanmıyorsa arıza nerede?</h1>
+
+<p><small>1 Aralık 2026 &middot; yazı &middot;
+<a href="/tr/2026/12/huawei-p30-pro-kamera-odak-arizasi/gecmis.html">geçmiş</a></small></p>
+
+<p>Huawei P30 Pro’nun 1× kamerası, telefonu bir nesneye belli bir uzaklıkta tutunca
+net çekiyordu. Biraz yaklaşıp uzaklaştığımda görüntü bulanıyordu ve kamera odağı
+geri getiremiyordu. Geniş açı ve periskop tele tarafında aynı belirti yoktu.
+Üstelik ana kamera ara sıra birkaç saniyeliğine normal odaklanıyordu. Bu
+cihazın ana kamera modülü değiştirilmiş ve bir süre düzgün çalışmıştı.</p>
+
+<p>6 Eylül 2026’da VOG-L09 model, EMUI 12.0.0.149 ve Android 10 tabanlı bu cihazda
+sorunu üç yerden gözledim. Android’in hangi kamerayı kullandığına baktım,
+odak komutlarını logdan takip ettim ve aynı sahnedeki netliğin gerçekten
+değişip değişmediğini ölçtüm.</p>
+
+<h2>Önce doğru kamerayı bulmak</h2>
+
+<p>Bir telefonda yakınlaştırma düğmesiyle kamera kimliği bire bir eşleşmeyebilir.
+Bu oturumda Huawei’nin kendi uygulamasındaki 0,5–0,9× aralığı, 1× görünümü
+ve 5× tele görünümü ayrı sonuçlar verdi. Kamera servisinin dökümünde ana
+modüle karşılık gelen arka giriş 5,56 mm ve f/1,6 olarak görünüyordu.
+Geniş açı 2,35 mm ve f/2,2, periskop tele ise 14,46 mm ve f/3,4 olarak
+listeleniyordu. Open Camera’daki manuel denemede 7296 × 5472 çözünürlüğü
+görmek, 40 MP ana modülü ölçtüğümle tutarlıydı.</p>
+
+<p>Döküm ana kamera için 10 diyoptri minimum odak mesafesi (yaklaşık 10 cm) ve
+<code>CALIBRATED</code> bilgisi gösteriyordu. Bunlar Camera2’ye bildirilen
+özellikler. Gerçek lens hareketini ölçmek için görüntüye de bakmak gerekiyor.
+Kamera servisi dökümü ve bu oturumda kullanılan log filtreleri şöyle alınabilir.</p>
+
+<pre><code>adb shell dumpsys media.camera
+adb logcat -v brief -s afstatAlgo CIEProxy</code></pre>
+
+<h2>Logda komut vardı, görüntüde karşılığını aradım</h2>
+
+<p>Huawei’nin loglarında <code>CIEProxy</code> satırlarındaki <code>mVcmCode</code>
+alanı 84 ile 925 arasında değişiyordu. İki egzersiz turunda 320 ve 360 tetikleme
+yapıldı. Kaydedilen aralıkta I²C ya da sensör başlatma hatası görünmedi. Bu,
+odak sisteminin farklı sürüş kodları ürettiğini gösteriyor. Kodun kendisi
+lens konumunu fiziksel olarak ölçmüyor.</p>
+
+<p>Aynı sahneye ve mesafeye bakarken, logdaki ışık değeri 56–59 aralığındaydı.
+Otomatik odağın durduğu 57 olayda 20 farklı kod gördüm. Kodlar 93–440 arasına
+yayıldı, medyan 233 ve standart sapma 75,8’di. Kamera aynı hedefte tekrar tekrar
+odak arıyordu. Bu dağılımı, manuel odak denemesini yapmak için bir işaret
+olarak kullandım.</p>
+
+<h2>Manuel odak ve netlik ölçümü</h2>
+
+<p>Aynı ayrıntının bulunduğu küçük bir alanı kırpıp griye çevirdim. Dört
+komşulu Laplacian filtresinin çıktısının varyansını aldım. Doku ve kenarlar
+belirginse ölçüm genellikle artıyor. Bu nedenle ölçümü aynı kırpma alanı
+içinde yorumladım. Ortalama parlaklığı da pozlamada bariz bir kayma olup
+olmadığını görmek için kaydettim.</p>
+
+<pre><code>L = sol + sağ + üst + alt − 4 × merkez
+netlik = ortalama(L²) − ortalama(L)²</code></pre>
+
+<table>
+  <caption>Manuel odak süpürmelerinde ölçülen netlik</caption>
+  <thead><tr><th scope="col">Deneme</th><th scope="col">Kare</th><th scope="col">Laplacian varyansı</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Huawei Pro, bulanık mesafe, ekran</th><td>5</td><td>42,8–62,3</td></tr>
+    <tr><th scope="row">Huawei Pro, bulanık mesafe, klavye</th><td>5</td><td>35,5–42,8</td></tr>
+    <tr><th scope="row">Huawei Pro, net mesafe</th><td>5</td><td>172,0–216,0</td></tr>
+    <tr><th scope="row">Open Camera, Camera2</th><td>8</td><td>140,7–149,7</td></tr>
+  </tbody>
+</table>
+
+<p>Huawei Pro’da kaydırıcıyı makrodan sonsuza götürdüm. Bulanık mesafede ekran
+ve klavye kendi ölçüm aralıklarında kaldı. Telefonu, kameranın net çekebildiği
+mesafeye getirince skor bariz biçimde arttı. O mesafede bile kaydırıcının
+bir ucundan diğerine alınan beş ölçümün en yükseği, en düşüğünün yaklaşık
+1,26 katıydı.</p>
+
+<p>Aynı denemeyi Open Camera’nın Camera2 modunda yaptım. Standart
+<code>LENS_FOCUS_DISTANCE</code> ayarıyla manuel odak istedim. İlk kareyi
+geçiş sırasında alındığı için ayrı tuttum. Kalan sekiz karede netlik 140,7–149,7
+ve parlaklık 165,7–166,4 aralığındaydı. Kaydırıcı tüm menzili dolaştı, görüntüde
+ona karşılık gelen belirgin bir odak geçişi görmedim. İki uygulama düzeyindeki
+giriş yolunun ortak noktası aynı cihazın kamera yığını ve ana modülüydü.</p>
+
+<h2>Ölçümde yanıltan işaretler</h2>
+
+<ul>
+  <li>İlk loglarda odak istatistiği neredeyse düzdü. Kareler çok karanlıkta
+  alındığı için o veriyi teşhiste kullanmadım.</li>
+  <li>İki kamera akışının ham odak istatistikleri çok farklıydı. Görüş açıları
+  ve ölçülen bölgeler de farklıydı, dolayısıyla oranı anlamlı bir netlik
+  farkı olarak yorumlamadım.</li>
+  <li>Camera2’nin OIS alanında tüm kameralarda aynı değer görünüyordu. Bu
+  cihazda o alan tek başına ana kameraya özgü bir sorun göstermedi.</li>
+</ul>
+
+<h2>Sonuç ve sınır</h2>
+
+<p>En güçlü gözlem, iki manuel odak denemesinde de istenen ayar değişirken
+netlik düzleminin belirgin biçimde değişmemesiydi. Ana kamera belli bir
+mesafede net görüntü üretebiliyor, kısa sürelerle normal davranabiliyordu.
+Bu tablo kesintili bir odak sürüşü sorunuyla uyumlu. Ana modülün VCM
+(<em>voice coil motor</em>) aktüatörü, modül bağlantısı veya sürüş hattı
+incelenmesi gereken yerler.</p>
+
+<p>Flex konnektörü olası bir açıklama olarak kaldı. Telefonu açıp konnektörü
+yeniden oturtmadım, aktüatör beslemesini ölçmedim ve parça değişimiyle
+sonucu doğrulamadım. İki uygulamanın aynı davranışı göstermesi uygulamaya
+özgü bir hatayı zayıflatıyor. Paylaştıkları sürücü ve donanım katmanları
+arasında kesin ayrımı ancak fiziksel test yapabilir.</p>
+
+<p>Bu cihazda geçici çözüm Huawei kamera uygulamasında geniş açıya veya tele
+görünümüne geçmekti. Denediğim üçüncü taraf uygulamada bu iki fiziksel
+modül ayrı kamera seçeneği olarak görünmedi.</p>
+
+<h2>Teknik kaynaklar</h2>
+
+<ul>
+  <li>Manuel odak isteği ve birden fazla kare sürebilen lens hareketi.
+  <a href="https://developer.android.com/reference/android/hardware/camera2/CaptureRequest#LENS_FOCUS_DISTANCE">Android Camera2: LENS_FOCUS_DISTANCE</a></li>
+  <li>Lensin hareket etme veya durma durumunun raporlanması.
+  <a href="https://developer.android.com/reference/android/hardware/camera2/CaptureResult#LENS_STATE">Android Camera2: LENS_STATE</a></li>
+</ul>
+
+<script src="/dil.js"></script>
+</body>
+</html>

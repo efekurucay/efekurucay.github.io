@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosing a Huawei P30 Pro camera that won’t focus &mdash; Yahya Efe Kuruçay</title>
+<meta name="tur" content="writing">
+<meta name="ozet" content="I investigated an intermittent focus failure on the Huawei P30 Pro main camera using ADB telemetry, two manual focus tests, and variance of the Laplacian.">
+<meta name="etiket" content="android, camera2, adb, huawei-p30-pro, autofocus">
+<meta name="description" content="I investigated an intermittent focus failure on the Huawei P30 Pro main camera using ADB telemetry, two manual focus tests, and variance of the Laplacian.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Diagnosing a Huawei P30 Pro camera that won’t focus">
+<meta property="og:description" content="I investigated an intermittent focus failure on the Huawei P30 Pro main camera using ADB telemetry, two manual focus tests, and variance of the Laplacian.">
+<meta property="og:url" content="https://efekurucay.com/en/2026/12/huawei-p30-pro-camera-focus-failure/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:site_name" content="Yahya Efe Kuruçay">
+<meta property="og:image" content="https://efekurucay.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Yahya Efe Kuruçay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@efekurucay24">
+<meta name="twitter:creator" content="@efekurucay24">
+<link rel="canonical" href="https://efekurucay.com/en/2026/12/huawei-p30-pro-camera-focus-failure/">
+<link rel="stylesheet" href="/stil.css">
+<script src="/tema.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="tr" href="/tr/2026/12/huawei-p30-pro-kamera-odak-arizasi/">
+</head>
+<body>
+
+<nav>
+<a href="/en/" class="logo" aria-label="Home"><img src="/logo.svg" alt="" width="22" height="22"></a>
+<a href="/en/ventures/">ventures</a>
+<a href="/en/archive/">log</a>
+<a href="/en/about/">about</a>
+<a href="/en/contact/">contact</a>
+<span class="dil"><a href="/tr/2026/12/huawei-p30-pro-kamera-odak-arizasi/" data-dil="tr">TR</a> · <a href="/en/2026/12/huawei-p30-pro-camera-focus-failure/" data-dil="en">EN</a></span>
+</nav>
+
+<h1>Diagnosing a Huawei P30 Pro camera that won’t focus</h1>
+
+<p><small>1 December 2026 &middot; writing &middot;
+<a href="/en/2026/12/huawei-p30-pro-camera-focus-failure/gecmis.html">history</a></small></p>
+
+<p>My Huawei P30 Pro could take a sharp photo at 1× if I held it at a particular
+distance from the subject. Move a little closer or farther away and the
+image blurred, with autofocus unable to recover. The ultrawide and periscope
+telephoto views behaved normally. Every so often, the main camera would
+focus properly for a few seconds. Its module had been replaced and had
+worked for a while after the replacement.</p>
+
+<p>On 6 September 2026, I tested this VOG-L09 running EMUI 12.0.0.149 on
+Android 10. I identified which camera was active, tracked focus commands
+in the logs, and measured whether sharpness actually changed in a fixed scene.</p>
+
+<h2>Finding the right camera</h2>
+
+<p>A phone’s zoom button does not always map directly to a camera ID. In this
+session, Huawei’s camera app showed different behavior in the 0.5–0.9×
+range, at 1×, and in the 5× telephoto view. The camera service dump listed
+a 5.56 mm f/1.6 rear entry for the main module, a 2.35 mm f/2.2 ultrawide,
+and a 14.46 mm f/3.4 periscope telephoto. The 7296 × 5472 resolution
+shown in Open Camera was consistent with the 40 MP main module.</p>
+
+<p>The dump reported a minimum focus distance of 10 diopters (about 10 cm)
+and a calibration status of <code>CALIBRATED</code>. Those are advertised
+Camera2 characteristics. To see whether the lens actually moved, I also
+needed to watch the image. These commands show the camera service dump and the relevant log tags.</p>
+
+<pre><code>adb shell dumpsys media.camera
+adb logcat -v brief -s afstatAlgo CIEProxy</code></pre>
+
+<h2>The log showed focus commands</h2>
+
+<p>Huawei’s <code>CIEProxy</code> logs reported <code>mVcmCode</code> values
+from 84 to 925. Two exercise runs used 320 and 360 triggers. I saw no I²C
+or sensor initialization errors in the recorded window. The focus system
+was producing different drive codes. The code is a command value and
+does not independently measure the lens position.</p>
+
+<p>With the scene and distance fixed, the logged light value stayed within
+56–59. Across 57 autofocus settling events I saw 20 distinct codes, spanning
+93–440, with a median of 233 and a standard deviation of 75.8. The camera
+kept hunting on the same target. That was enough reason to try manual focus
+and look for an optical response.</p>
+
+<h2>Measuring sharpness during manual focus</h2>
+
+<p>I cropped the same detailed patch and converted it to grayscale. For
+sharpness I used the variance of a four-neighbor Laplacian filter. Distinct
+edges and texture tend to raise the score, so I interpreted it within
+each crop and test. I also recorded mean brightness as a check for obvious
+exposure shifts.</p>
+
+<pre><code>L = left + right + above + below − 4 × center
+sharpness = mean(L²) − mean(L)²</code></pre>
+
+<table>
+  <caption>Sharpness during manual focus sweeps</caption>
+  <thead><tr><th scope="col">Test</th><th scope="col">Frames</th><th scope="col">Laplacian variance</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Huawei Pro, blurry distance, screen crop</th><td>5</td><td>42.8–62.3</td></tr>
+    <tr><th scope="row">Huawei Pro, blurry distance, keyboard crop</th><td>5</td><td>35.5–42.8</td></tr>
+    <tr><th scope="row">Huawei Pro, sharp distance</th><td>5</td><td>172.0–216.0</td></tr>
+    <tr><th scope="row">Open Camera, Camera2</th><td>8</td><td>140.7–149.7</td></tr>
+  </tbody>
+</table>
+
+<p>I moved Huawei Pro’s slider from macro to infinity. At the blurry
+distance, both crops stayed within their respective ranges. Moving the
+phone to the distance it was able to resolve raised the score clearly.
+Even there, the maximum score across the five slider positions was about
+1.26 times the minimum.</p>
+
+<p>I repeated the sweep using Open Camera in Camera2 mode, which requests
+manual focus via <code>LENS_FOCUS_DISTANCE</code>. I set the first frame
+aside because it was captured during the transition. The remaining eight
+frames scored 140.7–149.7, with brightness between 165.7 and 166.4.
+The slider traveled from end to end with no corresponding visible
+shift in focus. Both app-level paths used the same device camera stack
+and main module.</p>
+
+<h2>Three misleading signals</h2>
+
+<ul>
+  <li>Early focus statistics looked flat. Those frames were captured in very
+  low light, so I left them out of the diagnosis.</li>
+  <li>Raw focus statistics from two camera streams differed widely. Their
+  fields of view and measurement regions differed too, making the ratio a
+  poor measure of relative sharpness.</li>
+  <li>Camera2 returned the same optical stabilization value across the cameras.
+  On this device, that field alone gave no evidence of a main-camera fault.</li>
+</ul>
+
+<h2>What the evidence supports</h2>
+
+<p>The strongest result was the lack of a visible focus shift in both
+manual sweeps. The main camera could resolve detail at one distance and
+occasionally worked normally for a few seconds. That pattern is consistent
+with an intermittent fault in the focus drive path. The voice coil motor
+(VCM), the module connection, and the drive circuit are the places I would
+inspect.</p>
+
+<p>The flex connector remains a hypothesis. I did not open the phone to
+reseat it, measure the actuator supply, or confirm the fault through a
+part swap. Seeing the same behavior in two apps makes an app-specific
+fault less likely. A physical test would be needed to distinguish the
+shared driver and hardware layers.</p>
+
+<p>On this unit, the workaround was to switch to the ultrawide or telephoto
+view in Huawei’s camera app. The third-party app I tested did not expose
+these two physical modules as separate camera options.</p>
+
+<h2>Technical references</h2>
+
+<ul>
+  <li>Manual focus requests and the delay before a lens reaches its requested position.
+  <a href="https://developer.android.com/reference/android/hardware/camera2/CaptureRequest#LENS_FOCUS_DISTANCE">Android Camera2: LENS_FOCUS_DISTANCE</a></li>
+  <li>How Camera2 reports whether lens parameters are moving or stationary.
+  <a href="https://developer.android.com/reference/android/hardware/camera2/CaptureResult#LENS_STATE">Android Camera2: LENS_STATE</a></li>
+</ul>
+
+<script src="/dil.js"></script>
+</body>
+</html>
