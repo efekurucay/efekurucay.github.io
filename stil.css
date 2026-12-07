@@ -198,6 +198,36 @@ hr + .sosyal { margin-top: 1.2em; opacity: .7; }
    kagida erir. Dokunmatikte yatay surukleme logoya, dikey kaydirma sayfaya. */
 html:has(canvas.su) { position: relative; min-height: 100%; }
 body:has(> canvas.su) { padding-bottom: calc(min(17em, 48vw) + 10em); }
+html:has(body.kis) {
+  background-color: light-dark(#e5eaf0, #171d2b);
+  background-image:
+    linear-gradient(to bottom, light-dark(#f5f4f277, #171d2bf5), light-dark(transparent, #192433a6) 65%),
+    url('/assets/buzul.webp');
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body.kis { background: transparent; }
+body.kis::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 4.5em;
+  height: min(22em, 42vh);
+  pointer-events: none;
+  opacity: .66;
+  background-image:
+    radial-gradient(ellipse 1px 2px at 18px 39px, #fff, transparent),
+    radial-gradient(ellipse 2px 1.5px at 112px 83px, #f2f8ff, transparent),
+    radial-gradient(ellipse 1.5px 2px at 145px 22px, #fff, transparent);
+  background-size: 173px 139px, 251px 167px, 229px 193px;
+  mask-image: linear-gradient(transparent, #0008 48%, #000 76%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.kis::before { animation: kar-suruklenmesi 5s linear both; }
+  @keyframes kar-suruklenmesi {
+    to { background-position: 17px 43px, 32px 61px, 10px 31px; }
+  }
+}
 canvas.su {
   position: absolute;
   left: 0;
@@ -210,16 +240,10 @@ canvas.su {
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 18%);
   mask-composite: intersect;
-  /* Shader beyaz kagida ciziyor; multiply beyazi zemin rengine erittir. */
-  mix-blend-mode: multiply;
 }
-/* Koyu tema (grod modu): filtreler light-dark() almaz, data-tema'dan secilir.
-   Su: kagit ters donup siyah olur, screen onu zemine eritir; parlaklik cizgileri
-   beyaza yaklastirir ki serit koyu zeminde okunsun.
-   Lycian logosu tek renk lacivert; ters cevrilince acik maviye doner. */
+/* Buz ve karin tonlari koyu manzaranin isigi ile uyumlu kalir. */
 :root[data-tema="koyu"] canvas.su {
-  filter: invert(1) hue-rotate(180deg) saturate(.6) brightness(1.7);
-  mix-blend-mode: screen;
+  filter: brightness(.67) saturate(.84);
 }
 :root[data-tema="koyu"] img[src="/assets/lycian.svg"] { filter: invert(1) hue-rotate(180deg); }
 
@@ -244,10 +268,18 @@ summary { cursor: pointer; color: var(--soluk); font-size: .9em; }
 details ul { margin: .3em 0 .2em; }
 
 /* AkdenizOS adasi su seridinin icinde, bagimsiz bir kesif noktasi. */
+.kardan-adam {
+  position: absolute;
+  bottom: 157px;
+  left: 37%;
+  width: 44px;
+  filter: drop-shadow(1px 3px 2px #203b5966);
+  pointer-events: none;
+}
 .akdenizos-ada {
   position: absolute;
   left: 20%;
-  bottom: 132px;
+  bottom: 126px;
   width: 310px;
   transform: translateX(-50%);
   color: #233d49;
@@ -256,14 +288,16 @@ details ul { margin: .3em 0 .2em; }
   z-index: 1;
 }
 .akdenizos-ada img { display: block; width: 100%; height: auto; }
-.ada-isim { position: absolute; inset: auto 0 22%; display: block; font: 600 17px/1.2 Georgia, serif; }
+.ada-isim { position: absolute; inset: auto 32% 15% 7%; display: block; font: 600 17px/1.2 Georgia, serif; }
 .ada-isim > span { display: inline-block; font: 14px system-ui, sans-serif; transition: transform 180ms ease; }
 .akdenizos-ada:hover .ada-isim > span { transform: translate(2px, -2px); }
 .ada-kesfet:focus-visible, .ada-balon:focus-visible, .ada-kayit:focus-visible { outline: 2px solid var(--halka); outline-offset: 6px; border-radius: 50%; }
 :root[data-tema="koyu"] .akdenizos-ada { color: #d4e7ee; }
-:root[data-tema="koyu"] .akdenizos-ada img { filter: invert(1) hue-rotate(180deg) saturate(.6) brightness(1.2); }
+:root[data-tema="koyu"] .akdenizos-ada img { filter: brightness(.78) saturate(.78); }
+:root[data-tema="koyu"] .ada-isim { color: #172b3b; }
 @media (max-width: 600px) {
-  .akdenizos-ada { width: 184px; left: 26%; bottom: 98px; }
+  .kardan-adam { bottom: 103px; left: 47%; width: 32px; }
+  .akdenizos-ada { width: 184px; left: 26%; bottom: 100px; }
   .ada-isim { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -288,12 +322,18 @@ details ul { margin: .3em 0 .2em; }
 }
 
 .akdenizos-ada .ada-karakter {
-  position: absolute; left: 61%; bottom: 25%; width: 88px; height: auto;
+  position: absolute; left: 59%; bottom: 17%; width: 88px;
   pointer-events: none;
 }
-:root[data-tema="koyu"] .akdenizos-ada .ada-karakter { filter: none; }
+.ada-karakter .noel-sapkasi {
+  position: absolute;
+  left: 17.8%;
+  top: -4.5%;
+  width: 27%;
+}
+:root[data-tema="koyu"] .akdenizos-ada .ada-karakter img { filter: none; }
 @media (max-width: 600px) {
-  .akdenizos-ada .ada-karakter { width: 58px; bottom: 25%; }
+  .akdenizos-ada .ada-karakter { width: 58px; }
 }
 
 .ada-kesfet { display: block; color: inherit; text-decoration: none; }
