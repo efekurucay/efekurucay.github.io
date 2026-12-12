@@ -10,7 +10,7 @@ index.html            dil seçimi (tarayıcı diline göre yönlendirir, tercih 
 stil.css              tüm stil (max-width + print)
 dil.js                dil tercihini hatırlar
 tema.js               nav'a grod modu düğmesi koyar (açık/koyu), seçimi hatırlar
-su.js                 yelkenliyi sürükler, tıklayınca rastgele yazı açar
+su.js                 suyun hareketini ve yelkenliyle etkileşimi yönetir
 ada.js                karşılama, davet ve asistan yanıtları için konuşma balonu
 robots.txt            her şey serbest, sitemap'i gösterir
 sitemap.xml           üretilir (lastmod git'ten)
@@ -64,7 +64,9 @@ Antalya’da gece olduğunda koyu temaya geçer. grod ile yapılan seçim saatte
 bağımsız olarak saklanır. Koyu temada kıyı ay ışığında görünür. Açık temada
 gündüz çizimi kullanılır, şafak ve gün batımında sıcak tonlar eklenir.
 
-Yelkenli yatay sürüklenir. Tıklayınca sayfanın dilinde rastgele bir yazı açar.
+Suya dokununca halkalar yayılır. Yelkenliyi yatay sürükleyince suda iz kalır.
+Hareket azaltma tercihi açıksa su ve yelkenli sabit durur, sürükleme çalışır.
+Yelkenliye tıklayınca sayfanın dilinde rastgele bir yazı açılır.
 `bin/uret.py` yazı adreslerini ana sayfadaki `yazilar` listesine ekler.
 JavaScript kapalıyken yelkenli arşivi açar.
 

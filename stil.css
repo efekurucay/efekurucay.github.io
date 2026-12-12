@@ -308,13 +308,30 @@ main.agent {
 :root[data-tema="koyu"] .deniz { background-image: var(--gece); }
 :root[data-tema="koyu"] .deniz img { filter: brightness(.85) saturate(.8); }
 :root[data-tema="koyu"] .deniz .ada-kesfet img:first-child { filter: invert(1) hue-rotate(180deg) saturate(.65); }
+.deniz canvas {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 29%;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 12% 60%, transparent);
+}
+@keyframes salin {
+  0%, 100% { transform: translateY(1px) rotate(-1.5deg); }
+  50% { transform: translateY(-1px) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yelkenli { animation: salin 4s ease-in-out infinite; transform-origin: 50% 90%; }
+  .yelkenli:active { animation-play-state: paused; }
+}
 .yelkenli {
   position: absolute;
-  width: 12%;
+  width: 8%;
   left: clamp(60%, var(--konum, 78%), 86%);
   bottom: 8%;
   user-select: none;
 }
+.yelkenli::before { content: ""; position: absolute; inset: -8px; }
 .yelkenli img { display: block; }
 .yelkenli::after {
   content: "";
@@ -377,7 +394,7 @@ main.agent {
   .akdenizos-ada { left: 0; width: 50%; }
   .ada-sohbet { max-width: 114%; }
   .ada-balon { font-size: .8125rem; }
-  .yelkenli { width: 16%; left: clamp(60%, var(--konum, 76%), 82%); }
+  .yelkenli { width: 11%; left: clamp(60%, var(--konum, 76%), 82%); }
 }
 @media (scripting: none) {
   .ada-sohbet { display: none; }
