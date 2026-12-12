@@ -10,7 +10,7 @@ index.html            dil seçimi (tarayıcı diline göre yönlendirir, tercih 
 stil.css              tüm stil (max-width + print)
 dil.js                dil tercihini hatırlar
 tema.js               nav'a grod modu düğmesi koyar (açık/koyu), seçimi hatırlar
-su.js                 WebGL su sahnesi, yüzen logolar ve ada çevresindeki dalgalar
+su.js                 yelkenliyi sürükler, tıklayınca rastgele yazı açar
 ada.js                karşılama, davet ve asistan yanıtları için konuşma balonu
 robots.txt            her şey serbest, sitemap'i gösterir
 sitemap.xml           üretilir (lastmod git'ten)
@@ -19,6 +19,7 @@ tr/  en/              iki dil, simetrik
   <yıl>/<ay>/<slug>/  her giriş bir klasör + index.html
   arsiv|archive/      tam liste + arama
   hakkinda|about/     
+  now/                tarihli kısa durum yazısı
   cv/                 
 bin/uret.py           liste sayfalarını, geçmiş sayfalarını ve sitemap'i üretir
 ```
@@ -47,16 +48,33 @@ Listede olmayan bir tür arşivde "Diğer" başlığı altına düşer, kaybolma
 python3 -m http.server 8000
 ```
 
-## AkdenizOS adası
+## Şu sıralar
 
-TR ve EN ana sayfalarında adaya tıklamak AkdenizOS’u açar. Konuşma balonu
-görünür olduğunda bir kez yazılır. Balona tıklama ikinci mesajı açar; metin
-tamamlandıktan 1,2 saniye sonra kayıt bağlantısı görünür. Hareket azaltma
-tercihinde metin ve bağlantı beklemeden gösterilir. Adanın altındaki soru
-alanı Docentic’e bağlıdır; kısa yanıtlar aynı balonda akar. Soru sorulunca
-karşılama animasyonu durur. Sohbet dökümü sayfayı uzatmaz. Bekleme ve araç çağrıları balonda görünür.
-Yüzen logolar, adanın ve kendi genişliklerini kapsayan çarpışma alanına giremez.
+`/now/` dil seçimini izler. `tr/now/index.html` ve `en/now/index.html` içindeki
+metin ve tarih birlikte elle güncellenir.
 
-`assets/akdenizos-ada.svg` ada ve palmiye çizimi, `assets/efe-ada.webp`
-fotoğraf referansıyla oluşturulan gravür figürüdür. Kayıt adresi
-`https://akdenizos.org/` olarak tanımlıdır.
+## Antalya kıyısı
+
+Human ve Agent aynı menüyü, başlığı ve yazı sütununu paylaşır. Human
+görünümünde `stil.css` sütun genişliğine ve temaya göre `assets/antalya*.webp`
+çizimlerinden birini gösterir. `tema.js`, [Antalya koordinatları](https://ungegn.un.org/dashboard/cities/details?id=2881)
+ve [NOAA formülleri](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) ile
+yaklaşık güneş yüksekliğini tarayıcıda hesaplar. Kayıtlı tercih yoksa site
+Antalya’da gece olduğunda koyu temaya geçer. grod ile yapılan seçim saatten
+bağımsız olarak saklanır. Koyu temada kıyı ay ışığında görünür. Açık temada
+gündüz çizimi kullanılır, şafak ve gün batımında sıcak tonlar eklenir.
+
+Yelkenli yatay sürüklenir. Tıklayınca sayfanın dilinde rastgele bir yazı açar.
+`bin/uret.py` yazı adreslerini ana sayfadaki `yazilar` listesine ekler.
+JavaScript kapalıyken yelkenli arşivi açar.
+
+`assets/akdenizos-ada.svg` adayı ve AkdenizOS’un palmiye logosunu,
+`assets/efe-ada.webp` oturan figürü gösterir.
+Adaya tıklamak [AkdenizOS’u](https://akdenizos.org/) açar. Ada göründüğünde
+karşılama mesajı bir kez yazılır. Balona tıklayınca davet mesajı yazılır.
+Mesaj bittikten 1,2 saniye sonra katılım bağlantısı görünür. Hareket azaltma
+tercihinde metin ve bağlantı beklemeden gösterilir.
+
+Soru alanı Docentic’e bağlıdır. Soru sorulunca karşılama animasyonu durur.
+Bekleme durumu, araç çağrıları ve yanıt aynı balonda görünür. Uzun yanıtlar
+balon içinde kaydırılır.

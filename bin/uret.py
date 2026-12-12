@@ -10,6 +10,7 @@ Kullanim:  python3 bin/uret.py
 """
 
 import html
+import json
 import os
 import re
 import shutil
@@ -180,6 +181,13 @@ def main():
         sz = SOZLUK[dil]
         kendi = [g for g in girisler if g["dil"] == dil]
 
+        # Yelkenli yalnizca sayfanin dilindeki yazilara gider.
+        tur_adi = "yazı" if dil == "tr" else "writing"
+        yazilar = [g["yol"] for g in kendi if g["tur"] == tur_adi]
+        yaz(os.path.join(KOK, dil, "index.html"),
+            '<script type="application/json" id="yazilar">\n'
+            + json.dumps(yazilar, indent=2) + '\n</script>')
+
         # Arsiv: ture gore bolunmus, her grup icinde tarih sirasi.
         gruplar = ([("yazı", "Yazılar"), ("proje", "Projeler"), ("müzik", "Müzik"),
                     ("not", "Notlar"), ("terk", "Terk edilenler")]
@@ -242,6 +250,7 @@ def sitemap_yaz(girisler):
     tarih, tarih yoklugundan kotudur.
     """
     sabit = ["/", "/tr/", "/en/", "/tr/arsiv/", "/en/archive/",
+             "/now/", "/tr/now/", "/en/now/",
              "/tr/hakkinda/", "/en/about/", "/tr/cv/", "/en/cv/",
              "/tr/ventures/", "/en/ventures/", "/tr/contact/", "/en/contact/",
              "/tr/bilmok/", "/en/bilmok/", "/tr/hsd/", "/en/hsd/",

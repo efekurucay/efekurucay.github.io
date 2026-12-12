@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now &mdash; Yahya Efe Kuruçay</title>
+<meta name="description" content="Antalya’da şu sıralar nelerle uğraşıyorum?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Now">
+<meta property="og:description" content="Antalya’da şu sıralar nelerle uğraşıyorum?">
+<meta property="og:url" content="https://efekurucay.com/now/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Yahya Efe Kuruçay">
+<meta property="og:image" content="https://efekurucay.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@efekurucay24">
+<meta name="twitter:creator" content="@efekurucay24">
+<link rel="canonical" href="https://efekurucay.com/now/">
+<link rel="stylesheet" href="/stil.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="tr" href="/tr/now/">
+<link rel="alternate" hreflang="en" href="/en/now/">
+<link rel="alternate" hreflang="x-default" href="/now/">
+</head>
+<body>
+
+<h1>Now</h1>
+
+<p>Yahya Efe Kuruçay</p>
+
+<ul>
+  <li><a href="/tr/now/">Türkçe</a></li>
+  <li><a href="/en/now/">English</a></li>
+</ul>
+
+<script>
+  var s = localStorage.getItem("dil");
+  var d = (navigator.languages || [navigator.language || ""]).join(",");
+  location.replace("/" + (s || (/(^|,)tr\b/i.test(d) ? "tr" : "en")) + "/now/");
+</script>
+
+</body>
+</html>
