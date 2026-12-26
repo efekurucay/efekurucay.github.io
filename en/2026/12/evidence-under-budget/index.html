@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Under Budget &mdash; Yahya Efe Kuruçay</title>
+<meta name="tur" content="project">
+<meta name="ozet" content="Two studies of small language models: which settings fit a device, and which sources reach the model?">
+<meta name="etiket" content="python, llm, benchmark, arastirma">
+<meta name="description" content="Two studies of small language models: which settings fit a device, and which sources reach the model?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Evidence Under Budget">
+<meta property="og:description" content="Two studies of small language models: which settings fit a device, and which sources reach the model?">
+<meta property="og:url" content="https://efekurucay.com/en/2026/12/evidence-under-budget/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:site_name" content="Yahya Efe Kuruçay">
+<meta property="og:image" content="https://efekurucay.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Yahya Efe Kuruçay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@efekurucay24">
+<meta name="twitter:creator" content="@efekurucay24">
+<link rel="canonical" href="https://efekurucay.com/en/2026/12/evidence-under-budget/">
+<link rel="stylesheet" href="/stil.css">
+<script src="/tema.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="tr" href="/tr/2026/12/evidence-under-budget/">
+</head>
+<body>
+
+<nav>
+<a href="/en/" class="logo" aria-label="Home"><img src="/logo.svg" alt="" width="22" height="22"></a>
+<a href="/en/ventures/">ventures</a>
+<a href="/en/archive/">log</a>
+<a href="/en/about/">about</a>
+<a href="/en/contact/">contact</a>
+<span class="dil"><a href="/tr/2026/12/evidence-under-budget/" data-dil="tr">TR</a> · <a href="/en/2026/12/evidence-under-budget/" data-dil="en">EN</a></span>
+</nav>
+
+<h1>Evidence Under Budget</h1>
+
+<p><small>1 December 2026 &middot; project &middot; Python &middot;
+<a target="_blank" rel="noopener" href="https://github.com/efekurucay/evidence-under-budget">source</a> &middot;
+<a href="/en/2026/12/evidence-under-budget/gecmis.html">history</a></small></p>
+
+<p>In tiro, the language model runs on the lawyer’s own computer, with limited
+memory and time. These two studies measure what works within those limits.</p>
+
+<h2>Which settings fit the device?</h2>
+
+<p>I measured 18 combinations of model, context length and GPU offload on an
+Apple M5. The limits were 8&nbsp;GiB of memory and 10 seconds for 95% of
+requests. The best result came from the setting I had already chosen as the
+default. It scored 88.9% on held-out questions and 72.2% on rewritten ones.</p>
+
+<h2>Where does the evidence get lost?</h2>
+
+<p>Search can find the right passages without all of them reaching the model.
+Across 60 papers, returning 40 passages instead of 20 raised the number of
+questions with all their evidence in the results from 44 to 53. The number
+whose full evidence reached the model stayed at 31. Searching more isn’t
+enough. You also have to choose well which passages to pass on.</p>
+
+<p>I ran the measurements on a single device. The first study is a course project
+and the second is an unpublished manuscript. The code, results and papers
+are open.</p>
+
+<hr>
+
+<address>
+<a target="_blank" rel="noopener" href="https://efekurucay.com/evidence-under-budget/">efekurucay.com/evidence-under-budget</a> &middot;
+<a target="_blank" rel="noopener" href="https://github.com/efekurucay/evidence-under-budget">github.com/efekurucay/evidence-under-budget</a>
+</address>
+
+<script src="/dil.js"></script>
+</body>
+</html>

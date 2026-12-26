@@ -45,25 +45,33 @@
 <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/efekurucay24">linkedin.com/in/efekurucay24</a> &middot;
 <a target="_blank" rel="noopener" href="https://efekurucay.medium.com">medium.com/@efekurucay</a></p>
 
+<p>Yapay zekâ ürünleri geliştiriyorum. Antrenörler ve avukatlar için iki ürünün, bir de
+mobil yapay zekâ rehberinin ana geliştiricisiyim. SAN TSG’de seyahat
+acentelerinin rezervasyon platformunda çalışıyorum. Kalan zamanımda açık kaynak
+araçlar yazıyorum, çoğu kodlama ajanlarıyla çalışırken karşılaştığım
+sorunlardan çıkıyor.</p>
+
 <hr>
 
 <h2>Girişimler</h2>
 
 <dl>
   <dt><b><a target="_blank" rel="noopener" href="https://lycian.app">Lycian</a></b> &mdash; Kurucu ortak</dt>
-  <dd>Antalya’da kurduğumuz yazılım stüdyosunda iki ürünümüz yayında.</dd>
+  <dd>Ortağımla Antalya’da kurduğumuz yazılım stüdyosu. FitBrand ve tiro’yu geliştiriyor,
+      müşteriler için de yazılım yapıyoruz.</dd>
 
   <dt><b><a target="_blank" rel="noopener" href="https://fitbrand.app">FitBrand</a></b></dt>
   <dd>Antrenörler logolarını ve renklerini seçip danışanlarına kendi
-      markalarıyla bir uygulama sunabiliyor. Uygulama web’de (PWA), App
-      Store’da ve Google Play’de yayımlanabiliyor.
+      markalarıyla bir uygulama sunabiliyor. Uygulama web’de (PWA), <a target="_blank" rel="noopener" href="https://apps.apple.com/tr/app/fitbrand/id6779816214">App
+      Store</a>’da ve Google Play’de yayında.
       <details><summary>Neler yaptım</summary>
       <ul>
         <li>FitBrand’in ana geliştiricisiyim.</li>
-        <li>Üç abonelik paketi için iyzico ile kart ödemelerini, RevenueCat ile uygulama içi satın alımları ve promosyon kodlarını destekledim.</li>
-        <li>Yapay zekâ destekli antrenman planlayıcısı ve koç için konuşma başına maliyet takibi ve bütçe sınırı ekledim.</li>
+        <li>Üç abonelik paketi için iyzico ile kart ödemelerini, RevenueCat ile uygulama içi satın alımları bağladım. Promosyon kodlarını da ekledim.</li>
+        <li>Yapay zekâ destekli antrenman planlayıcısını ve koçu geliştirdim. Modellere OpenRouter üzerinden bağlanıyor, her yanıtın maliyetini kaydediyor ve harcamayı sınırlıyor.</li>
         <li>Antrenörler için danışan takibi, egzersiz kütüphanesinden program hazırlama, ilerleme analizi ve anlık bildirimler geliştirdim.</li>
-        <li>Her antrenöre kendi alt alan adında bir tanıtım sayfası hazırladım. Uygulama on dili destekliyor.</li>
+        <li>Her antrenörün kendi alt alan adında bir tanıtım sayfası var. Uygulama, sağdan sola yazılan Arapça dahil on dilde çalışıyor.</li>
+        <li>Next.js, Expo, Prisma, PostgreSQL.</li>
       </ul>
       </details></dd>
 
@@ -76,14 +84,18 @@
       <ul>
         <li>tiro’nun ana geliştiricisiyim. Windows kurulum dosyasını her sürümde otomatik oluşturuyoruz.</li>
         <li>Gemma modellerini llama.cpp ile çevrimdışı çalıştırdım. Kurduğum agentic RAG sistemi, yanıtın dayandığı paragrafı gösteriyor.</li>
+        <li>Model macOS’ta Metal, Windows’ta Vulkan ile ekran kartını kullanıyor. Ekran kartı açılamazsa işlemciyle devam ediyor.</li>
+        <li>Modelin yazdığı satır numaralarına güvenmek yerine doğru satırı kodla buldurdum, aramaya da yeniden sıralama ekledim. Demo dosyamızda doğru satırı gösteren atıflar 52’de 4’ten 54’te 40’a çıktı.</li>
+        <li>Hangi ayarın avukatın bilgisayarına uyduğunu görmek için 18 model ayarını hız, bellek ve doğruluk açısından ölçtüm. Sonuçları <a href="/tr/2026/12/evidence-under-budget/">Evidence Under Budget</a>’ta paylaştım.</li>
         <li>Uygulamada yedi modül var. UDF, PDF ve taranmış belgeler aynı yerde açılıyor. Avukat olayları tarih sırasıyla inceleyebiliyor, kişilerle deliller ve yerler arasındaki bağlantıları görebiliyor, kişi bazında özet alabiliyor. Savunma editörü UYAP’a uygun UDF çıktısı veriyor. TCK, CMK ve PVSK içinde çevrimdışı arama yapılabiliyor.</li>
+        <li>Electron, React, FastAPI, ChromaDB.</li>
         <li>OCR ile taranmış belgeleri ve fotoğrafı çekilmiş sayfaları aranabilir hâle getirdim.</li>
         <li>Uygulamaya Cicero’nun kâtibi Tiro’nun adını verdik.</li>
       </ul>
       </details>
-      Ayrıca tiro-emsal projesine katkıda bulundum. Bu araç, PostgreSQL ve
-      pgvector ile kelime ve vektör aramasını birleştirerek Türkiye’deki 11 milyon
-      mahkeme kararı içinde arama yapmayı sağlıyor.</dd>
+      Ayrıca tiro-emsal projesine katkıda bulundum. Türkiye’deki
+      11 milyon mahkeme kararı için PostgreSQL ve pgvector ile kelime ve anlam
+      aramasını birleştiriyoruz.</dd>
 
   <dt><b>Havalimanı transfer platformu</b> &mdash; müşteri projesi <small>Şubat &ndash; Mayıs 2026</small></dt>
   <dd>VIP havalimanı transferleri için her firmanın kendi alt alan adından
@@ -111,12 +123,12 @@
       <details><summary>Neler yaptım</summary>
       <ul>
         <li>CMS’te sayfa düzeni, galeri, medya, ürün vitrini ve otel içeriği için modüller geliştirdim.</li>
-        <li>Ayarları tek yerde topladım ve her role ayrı ayrı yetki verilebilmesini sağladım.</li>
-        <li>Acentelerin sitelerini platforma taşıdım.</li>
+        <li>Ayarları tek yerde topladım. Her role modül modül yetki verilebilmesini sağladım.</li>
+        <li>Acentelerin mevcut sitelerini platforma taşıyan aracı yazdım. Taşınan siteyi eskisiyle sayfa sayfa karşılaştıran bir araç da hazırladım.</li>
         <li>Otel yorumlarını sayfanın dilinde gösteren ve önbelleğe alan bir entegrasyon yazdım.</li>
-        <li>Yapay zekâ destekli içerik asistanı üzerinde çalıştım. Asistan değişiklik öneriyor, editör onaylıyor.</li>
+        <li>B2C rezervasyon siteleri için yapay zekâ destekli arama ve CMS’te değişiklik önerip editörün onayına sunan bir yapay zekâ ajanı geliştiriyorum.</li>
         <li>Derlemeleri zamanlayan ve yeni müşteri veritabanlarını kuran bir dağıtım konsolu yazdım. Ayrıca her iş kaydı için saniyeler içinde ayrı bir geliştirme veritabanı açan bir komut satırı aracı hazırladım.</li>
-        <li>Sistemin mimarisini hem geliştiricilerin hem de kodlama ajanlarının kullanabileceği şekilde belgeledim.</li>
+        <li>Sistemin mimarisini hem geliştiricilerin hem de kodlama ajanlarının kullanabileceği şekilde belgeledim. Ajanlar için beceriler ve depo kurallarını denetleyen kancalar yazdım.</li>
       </ul>
       </details></dd>
 
@@ -129,21 +141,25 @@
       geliştiriciyim.
       <details><summary>Neler yaptım</summary>
       <ul>
-        <li>Muid’de RAG, uzun süreli hafıza, konuşma akışını yöneten graf, sohbetleri kısaltma ve kriz sınıflandırma üzerine çalıştım. Arama için pgvector ve Neo4j kullandım. Expo, FastAPI, Gemini.</li>
+        <li>Muid’de RAG, uzun süreli hafıza, konuşma akışını yöneten graf, uzun sohbetleri özetleme ve kriz mesajlarını tanıma üzerine çalıştım. Arama için pgvector ve Neo4j kullandım. Expo, FastAPI, Gemini.</li>
         <li>NoseJourney’de bir görüntü modeliyle fotoğraf kalitesini kontrol edip anatomik özellikleri belirli bir listeden etiketledim.</li>
-        <li>NoseJourney’nin yetki sistemi, yönetim panelinden izlenen veri toplama işleri ve SEO üzerine çalıştım. Next.js 16, Drizzle, PostgreSQL, NextAuth.</li>
+        <li>NoseJourney’nin yetki sistemi, yönetim panelinden izlenen veri toplama işleri ve SEO üzerine çalıştım.</li>
+        <li>PostHog ile hastaların ve doktorların sitede izlediği yolu ölçmeye başladık. Çerez onayını, yönetim panelindeki analiz ekranını ve oturum kayıtlarında yüzlerin gizlenmesini ben ekledim. Next.js 16, Drizzle, PostgreSQL, NextAuth.</li>
       </ul>
       </details></dd>
 
   <dt><b>Rook AI Neuromarketing Tech A.Ş.</b> &mdash; AI Product Engineer (tam zamanlı) <small>Temmuz &ndash; Ekim 2025 &middot; İstanbul, uzaktan</small></dt>
   <dd>Yapay zekâ ürünlerinin geliştirilmesinde ilk prototipten yayına kadar
-      görev aldım.</dd>
+      görev aldım. Anahtar kelimelere ilgiyi izleyip sıra dışı değişimleri
+      işaretleyen Rooksearch’ü geliştirdim. Asistanı, verileri analiz etmek
+      için araç çağırabiliyor. React Native, Supabase, SERP API.</dd>
 
   <dt><b>SAN TSG</b> &mdash; Yapay Zekâ Yazılım Geliştirme Stajyeri <small>Haziran &ndash; Temmuz 2025 &middot; Antalya, ofis</small></dt>
   <dd>Geliştiricilerin şirket içi belgelerde aradıklarını bulabilmesi için
-      RAGby’yi yazdım. Arama sonuçlarını iyileştirmek için RAG,
-      router-retriever ve PostgreSQL üzerinde çalıştım, vektör
-      veritabanını sisteme bağladım.</dd>
+      RAGby’yi yazdım. Vektör veritabanını sisteme bağladım, soruyu doğru
+      kaynağa yönlendiren bir router-retriever ekledim. PostgreSQL.
+      <a href="/tr/2025/08/gelistirici-deneyimini-donusturmek-san-tsg-stajim/">Stajımı
+      yazdım</a>.</dd>
 
   <dt><b>417 Akademi</b> &mdash; Matematik Öğretmeni (özel ders) <small>2024 &ndash; 2025</small></dt>
   <dd>Ortaokul ve lise öğrencilerine bire bir matematik dersi verdim.</dd>
@@ -158,7 +174,7 @@
 
 <dl>
   <dt><b>Akdeniz Üniversitesi</b> &mdash; Bilgisayar Mühendisliği (İngilizce), lisans <small>Eylül 2022 &ndash; devam ediyor</small></dt>
-  <dd>Dördüncü sınıf.</dd>
+  <dd>Dördüncü sınıftayım, Haziran 2027’de mezun olmayı planlıyorum.</dd>
 
   <dt><b>Pupilica</b> &mdash; AI Bootcamp</dt>
   <dd></dd>
@@ -186,17 +202,17 @@
   <dt><b>Huawei Student Developers Akdeniz</b> &mdash; Kampüs Elçisi <small>Mart 2024 &ndash; Mart 2025</small></dt>
   <dd></dd>
 
-  <dt><b>UBMK, Uluslararası CSE Konferansı</b> &mdash; Sunum <small>27&ndash;29 Ekim 2024</small></dt>
+  <dt><b>UBMK, Uluslararası Bilgisayar Bilimleri ve Mühendisliği Konferansı</b> &mdash; Sunum <small>27&ndash;29 Ekim 2024</small></dt>
   <dd></dd>
 </dl>
 
-<h2>Seçilmiş işler</h2>
+<h2>Açık kaynak ve araştırma</h2>
 
 <dl>
   <dt><a href="/tr/giraffe/"><b>GiraffeGraph</b></a> &mdash; Bitirme projesi</dt>
   <dd>İki arkadaşımla metinlerden bilgi grafı çıkaran bir araç geliştiriyoruz.
       Dil modelinin önerdiği bağlantıları şemaya ve kaynak metne göre
-      kontrol ediyoruz. Belirsiz kalanları kendimiz inceliyoruz. İlk
+      kontrol ediyor, belirsiz kalanları kendimiz inceliyoruz. İlk
       örneğimiz hadislerdeki râvi zincirleri. FastAPI, PostgreSQL, Neo4j,
       Next.js.
       <details><summary>Neler yaptım</summary>
@@ -207,6 +223,50 @@
       </ul>
       </details></dd>
 
+  <dt><a href="/tr/2026/11/grod/"><b>grod</b></a></dt>
+  <dd>Akışta bir dakika kaydırınca araya bekleme ekranı koyuyor, devam ettikçe
+      bekleme uzuyor. Android, Chrome ve macOS sürümleri aynı kural dosyasını
+      okuyor, dosyayı bir yapay zekâ ajanı da değiştirebiliyor. Kotlin,
+      Swift, JavaScript, MCP.</dd>
+
+  <dt><a href="/tr/2026/12/usethatharness/"><b>Use That Harness</b></a></dt>
+  <dd>Kodlama ajanlarının becerileri, MCP araçlarını ve proje belgelerini
+      gerektiğinde bulup kullanmasını sağlayan bir komut satırı aracı. macOS,
+      Windows ve Linux’ta çalışıyor. Rust, SQLite FTS5.</dd>
+
+  <dt><a href="/tr/2026/12/usethatspace/"><b>Use That Space</b></a></dt>
+  <dd>Ajanların hazırladığı raporları, uygulamaları ve tasarımları saklayıp
+      düzenleyebileceğin bir çalışma alanı. Masaüstünde ya da kendi sunucunda
+      çalışıyor. Erken erişimde. TypeScript, SQLite, MCP.</dd>
+
+  <dt><a href="/tr/2026/10/anydisplay/"><b>Use That Screen</b></a></dt>
+  <dd>Android telefonu ya da tableti Mac veya Windows için ikinci ekrana ve çizim
+      tabletine çeviriyor. USB ya da Wi-Fi ile bağlanıyor, protokolü açık.
+      Kotlin, Swift, Rust.</dd>
+
+  <dt><a href="/tr/2026/12/evidence-under-budget/"><b>Evidence Under Budget</b></a></dt>
+  <dd>Küçük dil modelleriyle iki çalışma. İlki hangi ayarın cihaza uyduğunu,
+      ikincisi kaynak metindeki kanıtın modele ulaşmadan nerede kaybolduğunu
+      ölçüyor. Kod ve sonuçlar açık. Python.</dd>
+
+  <dt><a href="/tr/2026/12/opensilence/"><b>OpenSilence</b></a></dt>
+  <dd>Ses çıkarmadan konuşmayı tanımaya çalışan bir araştırma projesi. Mac
+      uygulaması kamerayla dudak hareketlerini okuyup metin öneriyor. Ön
+      sürümde. Python, Swift.</dd>
+
+  <dt><a href="/tr/2026/07/docentic/"><b>docentic</b></a></dt>
+  <dd>Statik sitelere tek bir <code>&lt;script&gt;</code> etiketiyle eklenen,
+      ziyaretçinin sorusunu sitenin sayfalarında arayıp yanıtlayan bir
+      asistan. Bu sitedeki asistan da docentic. JavaScript, SQLite, OpenRouter.</dd>
+
+  <dt><a href="/tr/2026/10/nfcraft/"><b>NFCraft</b></a></dt>
+  <dd>NFC etiketlerini okuyup yazabildiğin, orijinal olup olmadıklarını kontrol
+      edebildiğin bir telefon uygulaması. Kotlin, Swift.</dd>
+</dl>
+
+<h2>Diğer projeler</h2>
+
+<dl>
   <dt><a href="/tr/2026/06/plexcode/"><b>plexcode</b></a></dt>
   <dd>Perplexity Pro’yu açık oturumunla terminalden kullanabileceğin açık kaynak
       bir arayüz. API anahtarı gerekmiyor. Ajan modunda yerel dosyaları da
@@ -249,19 +309,13 @@
 
   <dt><b>Anka</b> &mdash; Sesli ve görüntülü masallar</dt>
   <dd>Kendi masalını yazabildiğin ya da yapay zekâya yazdırabildiğin bir
-      uygulama. Sesli anlatımla görüntüleri eş zamanlı oynatıyor. App
-      Store’da yayında. React Native, Supabase, Gemini, ElevenLabs.</dd>
+      uygulama. Sesli anlatımla görüntüleri eş zamanlı oynatıyor.
+      React Native, Supabase, Gemini, ElevenLabs.</dd>
 
   <dt><b>Orniva</b> &mdash; Kuş tanıma</dt>
   <dd>Fotoğrafını çektiğin kuşu tanıyor ve türü hakkında bilgi veriyor.
-      Görseller için uyarladığımız RAG yöntemini kullanıyor. App Store’da
-      yayında. React Native, Supabase, Gemini.</dd>
-
-  <dt><b>Rooksearch</b> &mdash; Trend ve anomali analizi</dt>
-  <dd>Seçtiğin anahtar kelimelere ilginin zamanla nasıl değiştiğini gösteriyor
-      ve sıra dışı hareketleri işaretliyor. Yapay zekâ asistanı analiz
-      için araç çağırabiliyor. React Native, Supabase, Google Trends (SERP
-      API).</dd>
+      Görseller için uyarladığımız RAG yöntemini kullanıyor.
+      React Native, Supabase, Gemini.</dd>
 
   <dt><b>G15 Finance Genius</b> &mdash; Bütçe takibi</dt>
   <dd>Ortak bütçe takibi, yapay zekâ destekli öneriler, yönetim paneli ve
@@ -280,11 +334,11 @@
 
 <h2>Teknik</h2>
 
-<p><b>Diller ve framework’ler:</b> C#, .NET, TypeScript, React, Next.js, React Native, Expo, Python, FastAPI, Java, Spring Boot<br>
-<b>Veri:</b> SQL Server, PostgreSQL, Redis, Neo4j<br>
+<p><b>Diller ve framework’ler:</b> C#, .NET, TypeScript, React, Next.js, React Native, Expo, Python, FastAPI, Rust, Swift, Kotlin, Java, Spring Boot<br>
+<b>Veri:</b> SQL Server, PostgreSQL, pgvector, SQLite, Redis, Neo4j, ChromaDB<br>
 <b>Dağıtım:</b> Docker, Jenkins, GitHub Actions<br>
 <b>Yapay zekâ:</b> kendi geliştirdiğim ajan altyapısı, agentic RAG, hafıza sistemleri, bilgi
-grafları, görüntü modelleri, MCP, LoRA, cihaz üstü çıkarım<br>
+grafları, görüntü modelleri, MCP, LoRA, cihazda çalışan modeller (llama.cpp, Ollama), değerlendirme ve hız ölçümü<br>
 <b>Yaklaşım:</b> clean architecture, CLI araçları</p>
 
 <h2>Sertifika</h2>

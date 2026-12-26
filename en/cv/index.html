@@ -45,24 +45,31 @@
 <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/efekurucay24">linkedin.com/in/efekurucay24</a> &middot;
 <a target="_blank" rel="noopener" href="https://efekurucay.medium.com">medium.com/@efekurucay</a></p>
 
+<p>I build AI products. I’m the main developer of two of them, for personal trainers and
+for lawyers, and of a mobile AI guide. At SAN TSG I work on a booking platform
+for travel agencies. In my spare time I write open-source tools, most of them
+to fix problems I run into when working with coding agents.</p>
+
 <hr>
 
 <h2>Ventures</h2>
 
 <dl>
   <dt><b><a target="_blank" rel="noopener" href="https://lycian.app">Lycian</a></b> &mdash; Co-founder</dt>
-  <dd>I co-founded this software studio in Antalya. We make FitBrand and tiro.</dd>
+  <dd>I co-founded this software studio in Antalya. We make FitBrand and tiro, and
+      build software for clients.</dd>
 
   <dt><b><a target="_blank" rel="noopener" href="https://fitbrand.app">FitBrand</a></b></dt>
   <dd>Personal trainers can put their own logo and colours on a client app and
-      publish it on the web (PWA), the App Store and Google Play.
+      offer it on the web (PWA), the <a target="_blank" rel="noopener" href="https://apps.apple.com/tr/app/fitbrand/id6779816214">App Store</a> and Google Play.
       <details><summary>What I worked on</summary>
       <ul>
         <li>I’m the main developer of FitBrand.</li>
         <li>I integrated iyzico card payments across three subscription tiers, RevenueCat in-app purchases and promotional codes.</li>
-        <li>I added per-conversation cost tracking and spending limits to the AI workout planner and coach.</li>
+        <li>I built the AI workout planner and coach. It reaches models through OpenRouter, records the cost of every reply and limits spending.</li>
         <li>I worked on client management, workout planning from an exercise library, progress reports and push notifications.</li>
-        <li>Each trainer gets a landing page on a dedicated subdomain. The app supports ten languages.</li>
+        <li>Each trainer gets a landing page on a dedicated subdomain. The app works in ten languages, including right-to-left Arabic.</li>
+        <li>Next.js, Expo, Prisma, PostgreSQL.</li>
       </ul>
       </details></dd>
 
@@ -74,14 +81,18 @@
       <ul>
         <li>I’m the main developer of tiro. We build the Windows installer automatically for each release.</li>
         <li>I ran Gemma models offline with llama.cpp and built an agentic RAG system that cites individual passages.</li>
+        <li>The model uses the graphics card through Metal on macOS and Vulkan on Windows, and falls back to the processor if that fails.</li>
+        <li>Instead of trusting the line numbers the model wrote, I had code find the right line and added reranking to the search. On our demo case, citations pointing to the right line went from 4 of 52 to 40 of 54.</li>
+        <li>I measured 18 model settings for speed, memory and accuracy to see what fits a lawyer’s computer. The results are in <a href="/en/2026/12/evidence-under-budget/">Evidence Under Budget</a>.</li>
         <li>The app has seven modules. Lawyers can read UDF files, PDFs and scans together, review events on a timeline, map people to evidence and places, and read a summary for each person. The editor exports UDF files for UYAP. Lawyers can also search Turkish criminal and procedural codes offline.</li>
+        <li>Electron, React, FastAPI, ChromaDB.</li>
         <li>I added OCR so lawyers can search scans and photographed pages.</li>
         <li>We named the app after Cicero’s clerk, Tiro.</li>
       </ul>
       </details>
-      I also contributed to tiro-emsal, which combines keyword and vector
-      search across 11 million Turkish court decisions using PostgreSQL
-      and pgvector.</dd>
+      I also contributed to tiro-emsal, where we combine keyword and semantic
+      search for 11 million Turkish court decisions using PostgreSQL and
+      pgvector.</dd>
 
   <dt><b>Airport transfer platform</b> &mdash; client project <small>February &ndash; May 2026</small></dt>
   <dd>I built a multi-tenant booking platform for VIP airport transfers. Each
@@ -108,12 +119,12 @@
       <details><summary>What I worked on</summary>
       <ul>
         <li>I built CMS modules for page layouts, galleries, media, product showcases and hotel content.</li>
-        <li>I brought settings together in one place and added per-role permissions.</li>
-        <li>I moved agencies’ existing sites onto the platform.</li>
+        <li>I brought settings together in one place and let administrators set each role’s permissions module by module.</li>
+        <li>I wrote the tool that moves agencies’ existing sites onto the platform, and another that compares a moved site with the original page by page.</li>
         <li>I integrated hotel reviews, caching them in the language of each page.</li>
-        <li>I worked on an AI assistant that suggests edits for a human editor to approve.</li>
+        <li>I’m developing AI search for B2C booking sites and a CMS agent that suggests edits for an editor to approve.</li>
         <li>I built a deployment console to schedule builds and set up customer databases, and a CLI that creates a development database for each ticket in seconds.</li>
-        <li>I documented the architecture for developers and coding agents.</li>
+        <li>I documented the architecture for developers and coding agents. I also wrote skills for the agents and hooks that enforce the repository’s rules.</li>
       </ul>
       </details></dd>
 
@@ -124,19 +135,24 @@
       helps international patients find rhinoplasty surgeons in Turkey.
       <details><summary>What I worked on</summary>
       <ul>
-        <li>On Muid I worked on retrieval-augmented generation, long-term memory, an orchestration graph, conversation compression and crisis classification, with retrieval over pgvector and Neo4j. Expo, FastAPI, Gemini.</li>
+        <li>On Muid I worked on retrieval-augmented generation, long-term memory, an orchestration graph, summarising long conversations and recognising messages from people in crisis, with retrieval over pgvector and Neo4j. Expo, FastAPI, Gemini.</li>
         <li>For NoseJourney I used a multimodal model to check photo quality and label anatomical features from a fixed list.</li>
-        <li>I also worked on access controls, monitoring web scraping jobs from the admin panel, and SEO. Next.js 16, Drizzle, PostgreSQL, NextAuth.</li>
+        <li>I also worked on access controls, monitoring web scraping jobs from the admin panel, and SEO.</li>
+        <li>I set up PostHog to measure how patients and doctors move through the site. I added the cookie consent, an analytics screen in the admin panel and masking for faces in session recordings. Next.js 16, Drizzle, PostgreSQL, NextAuth.</li>
       </ul>
       </details></dd>
 
   <dt><b>Rook AI Neuromarketing Tech A.Ş.</b> &mdash; AI Product Engineer (full-time) <small>July &ndash; October 2025 &middot; Istanbul, remote</small></dt>
-  <dd>I worked on AI products from the first prototype through to release.</dd>
+  <dd>I worked on AI products from the first prototype through to release. I built
+      Rooksearch, which tracks interest in keywords and flags unusual
+      changes. Its assistant can call tools to analyse the data. React
+      Native, Supabase, SERP API.</dd>
 
   <dt><b>SAN TSG</b> &mdash; AI Software Developer Intern <small>June &ndash; July 2025 &middot; Antalya, on-site</small></dt>
-  <dd>I built RAGby to help developers search internal documentation. I worked
-      on retrieval quality, integrated a vector database and used a
-      router-retriever and PostgreSQL.</dd>
+  <dd>I built RAGby to help developers search internal documentation. I
+      integrated a vector database and added a router-retriever that sends
+      each question to the right source. PostgreSQL. I <a href="/en/2025/08/transforming-developer-experience-my-ai-internship-at/">wrote
+      about the internship</a>.</dd>
 
   <dt><b>417 Akademi</b> &mdash; Private Mathematics Tutor <small>2024 &ndash; 2025</small></dt>
   <dd>I tutored middle and high school students in maths.</dd>
@@ -151,7 +167,7 @@
 
 <dl>
   <dt><b>Akdeniz University</b> &mdash; BSc Computer Science &amp; Engineering (English) <small>September 2022 &ndash; present</small></dt>
-  <dd>Fourth year.</dd>
+  <dd>I’m in my fourth year and expect to graduate in June 2027.</dd>
 
   <dt><b>Pupilica</b> &mdash; AI Bootcamp</dt>
   <dd></dd>
@@ -180,11 +196,11 @@
   <dt><b>Huawei Student Developers Akdeniz</b> &mdash; Campus Ambassador <small>March 2024 &ndash; March 2025</small></dt>
   <dd></dd>
 
-  <dt><b>UBMK, International Conference on CSE</b> &mdash; Presenter <small>27&ndash;29 October 2024</small></dt>
+  <dt><b>UBMK, International Conference on Computer Science and Engineering</b> &mdash; Presenter <small>27&ndash;29 October 2024</small></dt>
   <dd></dd>
 </dl>
 
-<h2>Selected work</h2>
+<h2>Open source and research</h2>
 
 <dl>
   <dt><a href="/en/giraffe/"><b>GiraffeGraph</b></a> &mdash; Senior design project</dt>
@@ -201,6 +217,50 @@
       </ul>
       </details></dd>
 
+  <dt><a href="/en/2026/11/grod/"><b>grod</b></a></dt>
+  <dd>After a minute of scrolling a feed, it makes you wait, and the wait grows if
+      you keep going. The Android, Chrome and macOS versions read the same
+      rules file, which an AI agent can also edit. Kotlin, Swift, JavaScript,
+      MCP.</dd>
+
+  <dt><a href="/en/2026/12/usethatharness/"><b>Use That Harness</b></a></dt>
+  <dd>A command-line tool that lets coding agents find skills, MCP tools and
+      project docs when they need them. Runs on macOS, Windows and Linux.
+      Rust, SQLite FTS5.</dd>
+
+  <dt><a href="/en/2026/12/usethatspace/"><b>Use That Space</b></a></dt>
+  <dd>A workspace for keeping and editing the reports, apps and designs your
+      agents make. Runs on the desktop or your own server. In early access.
+      TypeScript, SQLite, MCP.</dd>
+
+  <dt><a href="/en/2026/10/anydisplay/"><b>Use That Screen</b></a></dt>
+  <dd>Turns an Android phone or tablet into a second monitor and drawing tablet
+      for Mac or Windows. Connects over USB or Wi-Fi with an open protocol.
+      Kotlin, Swift, Rust.</dd>
+
+  <dt><a href="/en/2026/12/evidence-under-budget/"><b>Evidence Under Budget</b></a></dt>
+  <dd>Two studies of small language models. The first measures which settings fit a
+      device, the second where evidence in the source text gets lost before
+      it reaches the model. Code and results are open. Python.</dd>
+
+  <dt><a href="/en/2026/12/opensilence/"><b>OpenSilence</b></a></dt>
+  <dd>A research project on recognising speech without sound. The Mac app reads lip
+      movements through the camera and suggests text. Pre-release. Python,
+      Swift.</dd>
+
+  <dt><a href="/en/2026/07/docentic/"><b>docentic</b></a></dt>
+  <dd>An assistant you add to a static site with one <code>&lt;script&gt;</code> tag.
+      It looks through the site’s pages to answer visitors’ questions. The
+      assistant on this site is docentic. JavaScript, SQLite, OpenRouter.</dd>
+
+  <dt><a href="/en/2026/10/nfcraft/"><b>NFCraft</b></a></dt>
+  <dd>A phone app for reading and writing NFC tags and checking whether they’re
+      genuine. Kotlin, Swift.</dd>
+</dl>
+
+<h2>Other projects</h2>
+
+<dl>
   <dt><a href="/en/2026/06/plexcode/"><b>plexcode</b></a></dt>
   <dd>An open-source terminal interface for Perplexity Pro that uses an existing
       session and needs no API key. In agent mode it can read local files.
@@ -241,18 +301,13 @@
 
   <dt><b>Anka</b> &mdash; AI fairytale generator</dt>
   <dd>Write your own story or have AI generate one. The app keeps the narration
-      in sync with the video. Available on the App Store. React Native,
+      in sync with the video. React Native,
       Supabase, Gemini, ElevenLabs.</dd>
 
   <dt><b>Orniva</b> &mdash; Bird identification</dt>
   <dd>The app identifies a bird from a photo and looks up information about the
       species using retrieval-augmented generation adapted for images.
-      Available on the App Store. React Native, Supabase, Gemini.</dd>
-
-  <dt><b>Rooksearch</b> &mdash; Trend and anomaly analyser</dt>
-  <dd>Tracks interest in keywords over time and flags unusual changes. An AI
-      assistant can call tools to analyse the data. React Native,
-      Supabase, Google Trends via SERP API.</dd>
+      React Native, Supabase, Gemini.</dd>
 
   <dt><b>G15 Finance Genius</b> &mdash; Budget tracking</dt>
   <dd>A budgeting app with shared budgets, AI suggestions, an admin panel and a
@@ -270,11 +325,11 @@
 
 <h2>Technical</h2>
 
-<p><b>Languages and frameworks:</b> C#, .NET, TypeScript, React, Next.js, React Native, Expo, Python, FastAPI, Java, Spring Boot<br>
-<b>Data:</b> SQL Server, PostgreSQL, Redis, Neo4j<br>
+<p><b>Languages and frameworks:</b> C#, .NET, TypeScript, React, Next.js, React Native, Expo, Python, FastAPI, Rust, Swift, Kotlin, Java, Spring Boot<br>
+<b>Data:</b> SQL Server, PostgreSQL, pgvector, SQLite, Redis, Neo4j, ChromaDB<br>
 <b>Delivery:</b> Docker, Jenkins, GitHub Actions<br>
 <b>AI:</b> custom agent harnesses, agentic RAG, memory systems, knowledge graphs, vision
-models, MCP, LoRA, on-device inference<br>
+models, MCP, LoRA, on-device models (llama.cpp, Ollama), evaluation and benchmarking<br>
 <b>Practice:</b> clean architecture, CLI tooling</p>
 
 <h2>Certification</h2>

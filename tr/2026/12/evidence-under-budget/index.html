@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Under Budget &mdash; Yahya Efe Kuruçay</title>
+<meta name="tur" content="proje">
+<meta name="ozet" content="Küçük dil modelleriyle iki çalışma yaptım: cihaza hangi ayar uyuyor, modele hangi kaynak ulaşıyor?">
+<meta name="etiket" content="python, llm, benchmark, arastirma">
+<meta name="description" content="Küçük dil modelleriyle iki çalışma yaptım: cihaza hangi ayar uyuyor, modele hangi kaynak ulaşıyor?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Evidence Under Budget">
+<meta property="og:description" content="Küçük dil modelleriyle iki çalışma yaptım: cihaza hangi ayar uyuyor, modele hangi kaynak ulaşıyor?">
+<meta property="og:url" content="https://efekurucay.com/tr/2026/12/evidence-under-budget/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Yahya Efe Kuruçay">
+<meta property="og:image" content="https://efekurucay.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Yahya Efe Kuruçay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@efekurucay24">
+<meta name="twitter:creator" content="@efekurucay24">
+<link rel="canonical" href="https://efekurucay.com/tr/2026/12/evidence-under-budget/">
+<link rel="stylesheet" href="/stil.css">
+<script src="/tema.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/en/2026/12/evidence-under-budget/">
+</head>
+<body>
+
+<nav>
+<a href="/tr/" class="logo" aria-label="Ana sayfa"><img src="/logo.svg" alt="" width="22" height="22"></a>
+<a href="/tr/ventures/">ventures</a>
+<a href="/tr/arsiv/">log</a>
+<a href="/tr/hakkinda/">about</a>
+<a href="/tr/contact/">contact</a>
+<span class="dil"><a href="/tr/2026/12/evidence-under-budget/" data-dil="tr">TR</a> · <a href="/en/2026/12/evidence-under-budget/" data-dil="en">EN</a></span>
+</nav>
+
+<h1>Evidence Under Budget</h1>
+
+<p><small>1 Aralık 2026 &middot; proje &middot; Python &middot;
+<a target="_blank" rel="noopener" href="https://github.com/efekurucay/evidence-under-budget">kaynak kod</a> &middot;
+<a href="/tr/2026/12/evidence-under-budget/gecmis.html">geçmiş</a></small></p>
+
+<p>tiro’da dil modeli avukatın kendi bilgisayarında çalışıyor, bellek de süre de
+sınırlı. Bu iki çalışma o sınırların içinde neyin işe yaradığını ölçüyor.</p>
+
+<h2>Hangi ayar cihaza uyuyor?</h2>
+
+<p>Model, bağlam uzunluğu ve GPU kullanımı için 18 farklı ayarı Apple M5 üzerinde ölçtüm.
+Bellek sınırı 8&nbsp;GiB, isteklerin %95’i için süre sınırı 10 saniyeydi. En iyi
+sonucu zaten varsayılan olarak belirlediğim ayar verdi. Ayrılmış test
+sorularında doğruluk %88,9, yeniden yazılmış sorularda %72,2 çıktı.</p>
+
+<h2>Kanıt nerede kayboluyor?</h2>
+
+<p>Arama doğru paragrafları bulsa bile hepsi modele ulaşmıyor. 60 makalede arama
+sonucunu 20 paragraftan 40’a çıkarınca bütün kanıtın bulunduğu soru sayısı
+44’ten 53’e yükseldi. Modele bütün kanıtın ulaştığı soru sayısı ise 31’de kaldı.
+Daha çok aramak tek başına yetmiyor, hangi paragrafların modele verileceğini
+de iyi seçmek gerekiyor.</p>
+
+<p>Ölçümler tek bir cihazda yapıldı. İlk çalışma ders projem, ikincisi henüz
+yayımlanmamış bir makale taslağı. Kod, sonuçlar ve makaleler açık.</p>
+
+<hr>
+
+<address>
+<a target="_blank" rel="noopener" href="https://efekurucay.com/evidence-under-budget/">efekurucay.com/evidence-under-budget</a> &middot;
+<a target="_blank" rel="noopener" href="https://github.com/efekurucay/evidence-under-budget">github.com/efekurucay/evidence-under-budget</a>
+</address>
+
+<script src="/dil.js"></script>
+</body>
+</html>

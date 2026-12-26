@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSilence &mdash; Yahya Efe Kuruçay</title>
+<meta name="tur" content="project">
+<meta name="ozet" content="An open-source attempt at typing on a Mac by moving your lips without making a sound.">
+<meta name="etiket" content="python, swift, makine-ogrenmesi, arastirma">
+<meta name="description" content="An open-source attempt at typing on a Mac by moving your lips without making a sound.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenSilence">
+<meta property="og:description" content="An open-source attempt at typing on a Mac by moving your lips without making a sound.">
+<meta property="og:url" content="https://efekurucay.com/en/2026/12/opensilence/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:site_name" content="Yahya Efe Kuruçay">
+<meta property="og:image" content="https://efekurucay.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:author" content="Yahya Efe Kuruçay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@efekurucay24">
+<meta name="twitter:creator" content="@efekurucay24">
+<link rel="canonical" href="https://efekurucay.com/en/2026/12/opensilence/">
+<link rel="stylesheet" href="/stil.css">
+<script src="/tema.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="tr" href="/tr/2026/12/opensilence/">
+</head>
+<body>
+
+<nav>
+<a href="/en/" class="logo" aria-label="Home"><img src="/logo.svg" alt="" width="22" height="22"></a>
+<a href="/en/ventures/">ventures</a>
+<a href="/en/archive/">log</a>
+<a href="/en/about/">about</a>
+<a href="/en/contact/">contact</a>
+<span class="dil"><a href="/tr/2026/12/opensilence/" data-dil="tr">TR</a> · <a href="/en/2026/12/opensilence/" data-dil="en">EN</a></span>
+</nav>
+
+<h1>OpenSilence</h1>
+
+<p><small>2 December 2026 &middot; project &middot; Python, Swift &middot;
+<a target="_blank" rel="noopener" href="https://github.com/efekurucay/opensilence">source</a> &middot;
+<a href="/en/2026/12/opensilence/gecmis.html">history</a></small></p>
+
+<p>Dictation is awkward in a library or a crowded room. OpenSilence tries to
+recognise speech without sound. The Mac app watches your lips through the
+camera and offers three candidates, and you pick one to insert. For now it
+supports English dictation and commands you record yourself. After setup,
+recognition runs on your computer.</p>
+
+<h2>The research side</h2>
+
+<p>What I’m really curious about is doing this without a camera, using a wearable
+radio-frequency sensor. So far I’ve run experiments on published datasets:</p>
+
+<ul>
+  <li>56.9% accuracy on German words spoken aloud in radar recordings, tested on other sessions from the same speakers</li>
+  <li>Only 2.03% on speakers the model had never seen, which is close to guessing</li>
+  <li>About 40% on one person’s facial muscle signals, including silent speech (always picking the most common class gives 16.7%)</li>
+</ul>
+
+<p>So it doesn’t work on a new speaker yet, and I haven’t taken measurements with a
+wearable sensor. The Mac app is a pre-release.</p>
+
+<hr>
+
+<address>
+<a target="_blank" rel="noopener" href="https://efekurucay.com/opensilence/">efekurucay.com/opensilence</a> &middot;
+<a target="_blank" rel="noopener" href="https://github.com/efekurucay/opensilence">github.com/efekurucay/opensilence</a>
+</address>
+
+<script src="/dil.js"></script>
+</body>
+</html>
